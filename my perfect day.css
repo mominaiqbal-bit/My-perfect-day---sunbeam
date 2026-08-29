@@ -1,0 +1,236 @@
+* {
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Bebas Neue', cursive;
+  /* A soft, paper-like background */
+
+    background-color: #c4543b;
+    color: #521205;
+    background-image: linear-gradient(to bottom right, #c4543b, #f39357);
+background-size: 20px 20px;
+    color: #450606;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+header h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 4rem;
+    color: #481b04;
+    text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(0,0,0,0.05);
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #481b04;
+    margin-top: 10px;
+}
+
+/* --- CSS ONLY TABS --- */
+/* Hide the actual radio buttons */
+input[name="day-tabs"] {
+    display: none;
+}
+
+.tab-nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.tab-label {
+    padding: 12px 24px;
+    background: #fff;
+    border: 2px dashed #bdc3c7;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.tab-label:hover {
+    transform: translateY(-3px);
+    border-color: #450101;
+    color: #4f0f03;
+}
+
+/* Hide all tab contents by default */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Show the active tab content based on the checked radio button */
+#tab-morning:checked ~ .tab-contents #content-morning,
+#tab-afternoon:checked ~ .tab-contents #content-afternoon,
+#tab-evening:checked ~ .tab-contents #content-evening {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Highlight active tab label */
+#tab-morning:checked ~ .tab-nav label[for="tab-morning"],
+#tab-afternoon:checked ~ .tab-nav label[for="tab-afternoon"],
+#tab-evening:checked ~ .tab-nav label[for="tab-evening"] {
+    background: #08578b;
+    color: white;
+    border-color: #3498db;
+    transform: scale(1.05);
+}
+
+/* --- SCRAPBOOK ELEMENTS --- */
+
+/* 1. Polaroid Photos */
+.polaroid {
+    background: white;
+    padding: 15px 15px 40px 15px;
+    width: 280px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15), 0 6px 6px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    cursor: pointer;
+    img allignment: center;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(10%) contrast(95%); /* Slight vintage filter */
+    img allignment: center;
+}
+
+.polaroid .caption {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-top: 15px;
+    color: #450101;
+    img allignment: center;
+}
+
+/* Hover effect: Lift and straighten the photo */
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.05) translateY(-10px) !important;
+    box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* 2. Sticky Notes */
+.sticky-note {
+    width: 250px;
+    min-height: 200px;
+    padding: 25px;
+    background: #fff9c4; /* Soft yellow */
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.3s ease;
+    /* Simulating a folded corner */
+    background-image: linear-gradient(135deg, #fff9c4 85%, #fbc02d 85%, #fbc02d 100%);
+}
+
+.sticky-note h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    color: #d35400;
+    margin-bottom: 10px;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+    padding-bottom: 5px;
+    align-content: center;
+    
+}
+
+.sticky-note p {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: #50402c;
+        align-content: center;
+
+}
+
+.sticky-note:hover {
+    transform: rotate(0deg) scale(1.05) !important;
+    z-index: 10;
+        align-content: center;
+
+}
+
+/* 3. Rotations (To make it look messy/scrapbook-like) */
+.rot-right { transform: rotate(-4deg); }
+.rot-right { transform: rotate(4deg); }
+.rot-slight { transform: rotate(1deg); }
+
+/* 4. Washi Tape (Using CSS Pseudo-elements) */
+.polaroid::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 90px;
+    height: 25px;
+    background: rgba(255, 255, 255, 0.6); /* Default transparent tape */
+    z-index: 5;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+}
+
+/* Colored Washi Tape Variations */
+.tape-pink::before { background: rgba(255, 182, 193, 0.8); }
+.tape-blue::before { background: rgba(173, 216, 230, 0.8); }
+.tape-yellow::before { background: rgba(255, 255, 153, 0.8); }
+
+/* 5. Paperclip for Sticky Notes */
+.sticky-note::after {
+    content: "";
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    width: 20px;
+    height: 50px;
+    border: 3px solid #95a5a6;
+    border-radius: 10px 10px 0 0;
+    border-bottom: none;
+    transform: rotate(15deg);
+    z-index: 5;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    header h1 { font-size: 2.5rem; }
+    
+    .tab-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .tab-label { width: 80%; text-align: center; }
+    
+    #tab-morning:checked ~ .tab-contents #content-morning,
+    #tab-afternoon:checked ~ .tab-contents #content-afternoon,
+    #tab-evening:checked ~ .tab-contents #content-evening {
+        flex-direction: column;
+        align-items: center;
+}
